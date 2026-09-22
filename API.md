@@ -34,6 +34,7 @@ Failure:
 | 400 | `BAD_REQUEST` | Input problem: missing field, bad phone, unknown branch or status, ambiguous branch name, bad date | Fix the request; `message` says exactly what |
 | 401 | `UNAUTHORIZED` | Missing or wrong API key | Check the header |
 | 404 | `NOT_FOUND` | Unknown order id or route | |
+| 409 | `NOT_EXCHANGEABLE` | Exchange requested on an order the portal won't exchange (not Delivered, or already exchanged/refunded) | Check `canExchange` on `GET /v1/orders/:id` |
 | 413 | `TOO_LARGE` | Body over 2 MB | Split the bulk call |
 | 502 | `PORTAL_ERROR` | Gaau Besi's portal refused or errored | Retry later; not fixable from your side |
 | 502 | `PORTAL_LOGIN_FAILED` | The portal credentials behind your key no longer work | Portal password changed; update that tenant in the server's `tenants.json` |
@@ -180,10 +181,13 @@ Delivered/closed orders drop off this list after a while; use `filter` with date
   "deliveryInstruction": "",
   "vendorReference": "",
   "description": "kurtha",
+  "canExchange": false,
+  "canRefund": false,
+  "exchange": null,
   "detailUrl": "https://delivery.gaaubesi.com/profiles/vendor/order/detail/5513889"
 } }
 ```
-`status` is the last entry of `history`. Times are Nepal time as the portal prints them (no timezone marker).
+`status` is the last entry of `history`. `canExchange` / `canRefund` mirror the portal's action menu (true only on a Delivered order not yet exchanged or refunded); `exchange` is `{customerOrderId, returnOrderId, at}` once the order has been exchanged. Times are Nepal time as the portal prints them (no timezone marker).
 
 ### `GET /v1/orders/search?q=<text>`
 The portal's search box: order number, receiver phone, or receiver name. Returns the same rows as `GET /v1/orders`.
@@ -200,6 +204,25 @@ GET /v1/orders/filter?status=Delivered&from=2026-09-01&to=2026-09-30
 ### `GET /v1/orders/export?status=&from=&to=&destination=&source=`
 Same filters, but returns the portal's own spreadsheet:
 `Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`, `Content-Disposition: attachment; filename="gbl-orders-2026-09-05.xlsx"`.
+
+### `POST /v1/orders/:id/exchange` — exchange a delivered order
+The portal's "Exchange Order" action. Allowed only on a **Delivered** order that has not been exchanged or refunded (`GET /v1/orders/:id` → `canExchange: true`). In one step the portal creates a **replacement delivery to the customer** (collecting `cod`) and a **return order** bringing the original item back to you; the original order keeps its Delivered status.
+```json
+{ "cod": 700, "comment": "Wrong size, send M" }   // both optional; cod defaults to 0
+```
+`201 Created`:
+```json
+{ "data": {
+  "orderId": "5680864",
+  "alreadyExchanged": false,
+  "exchangedAt": "Sept. 22, 2026, 7:29 p.m.",
+  "cod": 700,
+  "comment": "Wrong size, send M",
+  "customerOrder": { "orderId": "5706800", "status": "Pickup Order Created", "trackingCode": "4413AD268CD14C1", "cod": 700, "deliveryCharge": 120, "destination": "HEAD OFFICE (KATHMANDU)", "detailUrl": "…", "publicTrackUrl": "…" },
+  "returnOrder":   { "orderId": "5706801", "status": "Order Created",        "trackingCode": "15001BDEEA2F4C5", "cod": 0, "…": "…" }
+} }
+```
+If the order was already exchanged the call is a no-op and returns `200` with `alreadyExchanged: true` and the existing pair — safe to retry. A non-exchangeable order is `409 NOT_EXCHANGEABLE` (message says the current status). Track the replacement with `GET /v1/orders/<customerOrder.orderId>`.
 
 ### `PATCH /v1/orders/:id/reference` — set your reference on an existing order
 ```json

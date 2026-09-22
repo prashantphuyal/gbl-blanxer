@@ -38,11 +38,16 @@ node gbl.mjs search-ref "#1000"              # by your own reference id
 node gbl.mjs filter --from 2026-09-01 --to 2026-09-05 --status "Sent for Delivery"
 node gbl.mjs export sept.xlsx --from 2026-09-01 --to 2026-09-30   # the portal's own spreadsheet
 node gbl.mjs archive                         # orders the portal has moved to its archive
+node gbl.mjs exchange 5680864 --cod 700 --comment "wrong size"   # exchange a Delivered order (see below)
 ```
 
 `--from`/`--to` are inclusive (the portal's own filter form treats the To date as exclusive, so a hand filter ending today misses today's orders; the tool corrects for it).
 
 Statuses, in lifecycle order: Pickup Order Created → Sent for Pickup → Pickup Complete → Dispatched → Arrived → Sent for Delivery → **Delivered**. Exceptions: Hold, Returned to Warehouse, Returned Delivered, RTV BRANCH / RTV ALL, Sent to Vendor, Cancelled. `branches.json` lists all 569 branch ids.
+
+## Exchanging a delivered order
+
+The portal's "Exchange Order" action (Delivered orders only) creates two new orders at once: a **replacement delivery** to the customer, collecting `--cod` (0 if nothing more is owed), and a **return order** bringing the original item back. The original keeps its Delivered status and gets a portal comment naming both ids; `status <id>` shows them as `exchange`, and `canExchange` tells you whether the action is still offered. `exchange` refuses to run twice — on an already-exchanged order it just prints the existing pair.
 
 ## Your own order number on each delivery
 
@@ -90,6 +95,7 @@ Every call except `/health` needs the API key: `Authorization: Bearer <key>` or 
 | GET | `/v1/orders/filter?status&from&to&destination` | dates `YYYY-MM-DD`, inclusive | orders |
 | GET | `/v1/orders/export?…` | same filters | the portal's `.xlsx` |
 | PATCH | `/v1/orders/:id/reference` | `{reference, instruction?, description?}` | `{orderId, reference}` |
+| POST | `/v1/orders/:id/exchange` | `{cod?, comment?}` | `201 {customerOrder, returnOrder, …}`; `200 alreadyExchanged` on a repeat; `409` if not exchangeable |
 
 `destination` accepts a branch id or a branch name (partial, must match exactly one). `reference` is your own order number; it is applied through the portal's description update because the create form ignores it.
 

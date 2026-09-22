@@ -24,6 +24,7 @@
 //   GET  /v1/orders/export?status&from&to         the portal's xlsx
 //   GET  /v1/orders/:id                           one order: status, history, tracking code
 //   PATCH /v1/orders/:id/reference                {reference, instruction?, description?}
+//   POST /v1/orders/:id/exchange                 {cod?, comment?} -> replacement + return order ids (Delivered orders only)
 //
 // Responses: {data: ...} or {error: {code, message}}.
 
@@ -134,7 +135,8 @@ function toHttp(e) {
   if (e instanceof HttpError) return e;
   const m = String(e.message || e);
   if (/Login failed|GBL_USERNAME/.test(m)) return new HttpError(502, 'PORTAL_LOGIN_FAILED', m);
-  if (/Missing required field|should be a 10-digit|No .* branch|ambiguous|Unknown status|Dates must|Expected an order number/.test(m)) return new HttpError(400, 'BAD_REQUEST', m);
+  if (/Missing required field|should be a 10-digit|No .* branch|ambiguous|Unknown status|Dates must|Expected an order number|cod should be/.test(m)) return new HttpError(400, 'BAD_REQUEST', m);
+  if (/does not offer an exchange/.test(m)) return new HttpError(409, 'NOT_EXCHANGEABLE', m);
   if (/not found/i.test(m)) return new HttpError(404, 'NOT_FOUND', m);
   if (/Order was not created|Portal refused|Server Error|HTTP 5\d\d/.test(m)) return new HttpError(502, 'PORTAL_ERROR', m);
   return new HttpError(500, 'INTERNAL', m);
@@ -209,6 +211,11 @@ async function route(req, res, url) {
     return res.end(f.buffer);
   }
   if ((x = m('GET', /^\/v1\/orders\/(\d+)$/))) return send(res, 200, { data: await gbl.orderDetail(x[1]) });
+  if ((x = m('POST', /^\/v1\/orders\/(\d+)\/exchange$/))) {
+    const body = await readJson(req);
+    const result = await gbl.exchangeOrder(x[1], { cod: body.cod ?? 0, comment: body.comment ?? '' });
+    return send(res, result.alreadyExchanged ? 200 : 201, { data: result });
+  }
   if ((x = m('PATCH', /^\/v1\/orders\/(\d+)\/reference$/))) {
     const body = await readJson(req);
     if (body.reference === undefined) throw bad('reference is required');

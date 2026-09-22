@@ -36,6 +36,14 @@ Consumer: the Blanxer admin dashboard (`buggged/blanxer_admin`, `src/features/or
 - Delivered/closed orders drop off the active list; history lives in `filter` (by date) and `archive`.
 - `branches.json` is a snapshot of the 569 destination branches for offline reference; the server reads the live list from the form.
 
+## Exchange (2026-09-22, from HAR captures of the portal)
+
+- Portal action: `POST /orders/order-exchange/` with `{csrfmiddlewaretoken, order_id, comment, cod}` → `302` back to the order detail page. The dropdown item `data-target="#exchangeModal"` exists only on a Delivered order that hasn't been exchanged/refunded; `parseOrderDetail` exposes that as `canExchange` (and `canRefund` for the sibling action, not implemented).
+- Result is **two new orders**, recorded as a comment on the original: `Order Exchanged. Customer Order: #<replacement>, Vendor Return Order: #<return>`. The replacement carries the given COD and its own tracking code; the return order starts as `Order Created`. The original stays `Delivered`. `parseOrderDetail` reads that comment into `exchange: {customerOrderId, returnOrderId, at}`.
+- `GBL.exchangeOrder()` reads the detail first and **returns the existing pair with `alreadyExchanged: true` instead of posting again**; if `canExchange` is false it throws (→ `409 NOT_EXCHANGEABLE`). After posting it re-reads the detail to get the ids, then fetches both children for tracking codes/status.
+- Verified read-only against live orders 5680864 / 5666793 (exchanged) and 5694668 / 5694667 (Delivered, exchangeable). The POST path itself was exercised only by the human in the browser (that's what the HARs are) — first dashboard-driven exchange should be watched.
+- Dashboard side (`GblTracking.tsx` + `GblExchange.tsx`): the Exchange button appears only after a **live** refresh returns `Delivered` with `canExchange: true`, and the result is written as a `[GBL] Exchanged…` comment whose labels deliberately avoid `Order:` / `Tracking:` / `Status:` so the original order stays the tracking anchor.
+
 ## Security posture
 
 - API keys are shared secrets that ship in the dashboard bundle, so anyone who opens the admin can read them. Mitigation is server-side: set `CORS_ORIGINS` in the server `.env` to the admin origins (it was `*` as of 2026-09-22 — still to do). The proper fix is a proxy route in the Blanxer backend holding the keys.

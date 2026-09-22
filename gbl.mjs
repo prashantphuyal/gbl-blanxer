@@ -119,6 +119,13 @@ export function parseOrderDetail(html, orderId) {
   const route = (html.match(/<h5>([^<]*?)&nbsp;<i[^>]*fa-exchange[^>]*><\/i>&nbsp;([^<]*?)<\/span>/i) || []);
   const money = (v) => (v == null ? null : Number(String(v).replace(/,/g, '')));
   const vendorRef = field('Vendor Reference ID');
+  // The portal's action menu decides what the vendor may still do: "Exchange Order" / "Refund Order" appear
+  // only on a Delivered order that has not been exchanged or refunded yet.
+  const canExchange = /data-target=["']#exchangeModal["']/i.test(html);
+  const canRefund = /data-target=["']#refundModal["']/i.test(html) || /Refund Order/i.test(html.match(/<a class="dropdown-item"[\s\S]*?<\/a>/gi)?.join('') || '');
+  // After an exchange the portal writes a comment on the original order naming the two orders it created:
+  // "Order Exchanged. Customer Order: #<replacement>, Vendor Return Order: #<return>".
+  const ex = html.match(/(?:<small>([^<]*)<\/small>[\s\S]{0,600}?)?Order Exchanged\.?\s*Customer Order:\s*<a[^>]*detail\/(\d+)[\s\S]*?Vendor Return Order:\s*<a[^>]*detail\/(\d+)/i);
   return {
     orderId: orderId || (html.match(/id=["']order_iden["'][^>]*>(\d+)</) || [])[1] || null,
     status: history.length ? history[history.length - 1].status : null,
@@ -138,6 +145,9 @@ export function parseOrderDetail(html, orderId) {
     deliveryInstruction: field('Delivery Instruction') || '',
     vendorReference: vendorRef && vendorRef !== 'None' ? vendorRef : '',
     description: field('Description') || '',
+    canExchange,
+    canRefund,
+    exchange: ex ? { customerOrderId: ex[2], returnOrderId: ex[3], at: ex[1] ? ex[1].trim() : null } : null,
     detailUrl: `${BASE}/profiles/vendor/order/detail/${orderId}`,
   };
 }
@@ -443,6 +453,39 @@ export class GBL {
     return { orderId: id, reference: reference ?? current.vendorReference, msg: j.msg };
   }
 
+  // -- exchange a delivered order
+  // The portal's "Exchange Order" action (POST /orders/order-exchange/) creates two new orders in one go: a
+  // Customer Order that delivers the replacement (collecting `cod`, 0 if nothing more is owed) and a Vendor
+  // Return Order that brings the original item back. The original order keeps its Delivered status and gets a
+  // comment naming both ids; that comment is how we read the result back, and how we refuse to exchange twice.
+  async exchangeOrder(orderId, { cod = 0, comment = '' } = {}) {
+    const id = String(orderId).replace(/^SN-?/i, '');
+    if (!/^\d+$/.test(id)) throw new Error(`Expected an order number, got "${orderId}"`);
+    const codNum = Number(cod);
+    if (!Number.isFinite(codNum) || codNum < 0) throw new Error(`cod should be a number >= 0, got "${cod}"`);
+    const before = await this.orderDetail(id);
+    const describe = (o) => ({ orderId: o.orderId, status: o.status, trackingCode: o.trackingCode, cod: o.cod, deliveryCharge: o.deliveryCharge, destination: o.destination, detailUrl: o.detailUrl, publicTrackUrl: o.trackingCode ? `${this.base}/orders/track-order/?tracking=${o.trackingCode}` : null });
+    const children = async (x) => {
+      const [c, r] = await Promise.all([this.orderDetail(x.customerOrderId).catch(() => null), this.orderDetail(x.returnOrderId).catch(() => null)]);
+      return { customerOrder: c ? describe(c) : { orderId: x.customerOrderId }, returnOrder: r ? describe(r) : { orderId: x.returnOrderId } };
+    };
+    if (before.exchange) {
+      return { orderId: id, alreadyExchanged: true, exchangedAt: before.exchange.at, ...(await children(before.exchange)) };
+    }
+    if (!before.canExchange) throw new Error(`Portal does not offer an exchange for order ${id} (status "${before.status}"); only a Delivered order that has not been exchanged or refunded can be exchanged`);
+
+    const detailPage = `/profiles/vendor/order/detail/${id}`;
+    const r = await this.authedPost('/orders/order-exchange/', { order_id: id, comment: String(comment ?? '').slice(0, 500), cod: String(codNum) }, { csrfPage: detailPage });
+    // Success is a 302 back to the detail page; anything else is the portal refusing.
+    if (!(r.status >= 300 && r.status < 400)) {
+      const hint = stripTags((r.text.match(/class="[^"]*alert[^"]*"[^>]*>([\s\S]*?)<\/div>/i) || [])[1] || '').trim();
+      throw new Error(`Portal refused the exchange (HTTP ${r.status})${hint ? ': ' + hint : ''}`);
+    }
+    const after = await this.orderDetail(id);
+    if (!after.exchange) throw new Error(`Exchange was posted but the portal did not record it on order ${id}; check ${this.base}${detailPage} before retrying`);
+    return { orderId: id, alreadyExchanged: false, exchangedAt: after.exchange.at, cod: codNum, comment: String(comment ?? ''), ...(await children(after.exchange)) };
+  }
+
   // -- the main event
   async createOrder(o) {
     const required = ['destination', 'receiverName', 'receiverPhone', 'address'];
@@ -565,6 +608,7 @@ gbl — create Gaau Besi Logistics delivery orders from the terminal
   node gbl.mjs filter [--status Delivered] [--from 2026-09-01] [--to 2026-09-05] [--to-branch DEST] [--json] [--out f.csv]
   node gbl.mjs export report.xlsx [--status …] [--from …] [--to …]   the portal's own spreadsheet export
   node gbl.mjs set-ref 5513889 "#1000" [--instruction "Call before delivery"]   set your reference id on an order
+  node gbl.mjs exchange 5513889 [--cod 0] [--comment "wrong size"]   exchange a Delivered order: creates the replacement + return orders
   node gbl.mjs archive [--json] [--out f.csv]   older orders the portal has archived
   node gbl.mjs statuses                   the portal's status vocabulary
   node gbl.mjs form-fields               debug: show every field name on the create form
@@ -602,6 +646,16 @@ async function main() {
       const src = m.selects.branch || [];
       if (src.length) console.log('Pickup branch options:', src.map((o) => `${o.text} [${o.value}]${o.selected ? ' (selected)' : ''}`).join(', '));
       console.log(`Destination branches readable: ${(m.selects.destination_branch || []).length}`);
+      return;
+    }
+    case 'exchange': {
+      const id = args._[1];
+      if (!id) throw new Error('Usage: exchange <orderId> [--cod N] [--comment "..."]');
+      const res = await gbl.exchangeOrder(id, { cod: args.cod ?? 0, comment: args.comment ?? '' });
+      if (args.json) { console.log(JSON.stringify(res, null, 2)); return; }
+      console.log(res.alreadyExchanged ? `Order ${res.orderId} was already exchanged${res.exchangedAt ? ' on ' + res.exchangedAt : ''}.` : `Order ${res.orderId} exchanged.`);
+      console.log(`  Customer (replacement) order: ${res.customerOrder.orderId}${res.customerOrder.trackingCode ? '  tracking ' + res.customerOrder.trackingCode : ''}${res.customerOrder.status ? '  [' + res.customerOrder.status + ']' : ''}`);
+      console.log(`  Vendor return order:          ${res.returnOrder.orderId}${res.returnOrder.status ? '  [' + res.returnOrder.status + ']' : ''}`);
       return;
     }
     case 'logout': gbl.clearSession(); console.log('Session cleared.'); return;
