@@ -24,6 +24,8 @@
 //   GET  /v1/orders/export?status&from&to         the portal's xlsx
 //   GET  /v1/orders/:id                           one order: status, history, tracking code
 //   PATCH /v1/orders/:id/reference                {reference, instruction?, description?}
+//   GET  /v1/orders/:id/comments                 the portal's comment thread on the order
+//   POST /v1/orders/:id/comments                 {text, type?: Information|Actionable} -> post a comment to Gaau Besi
 //   POST /v1/orders/:id/exchange                 {cod?, comment?} -> replacement + return order ids (Delivered orders only)
 //
 // Responses: {data: ...} or {error: {code, message}}.
@@ -33,7 +35,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { GBL, STATUSES, FINAL_STATUSES } from './gbl.mjs';
+import { GBL, STATUSES, FINAL_STATUSES, COMMENT_TYPES } from './gbl.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 4110);
@@ -135,7 +137,7 @@ function toHttp(e) {
   if (e instanceof HttpError) return e;
   const m = String(e.message || e);
   if (/Login failed|GBL_USERNAME/.test(m)) return new HttpError(502, 'PORTAL_LOGIN_FAILED', m);
-  if (/Missing required field|should be a 10-digit|No .* branch|ambiguous|Unknown status|Dates must|Expected an order number|cod should be/.test(m)) return new HttpError(400, 'BAD_REQUEST', m);
+  if (/Missing required field|should be a 10-digit|No .* branch|ambiguous|Unknown status|Dates must|Expected an order number|cod should be|Comment text|Comment type should/.test(m)) return new HttpError(400, 'BAD_REQUEST', m);
   if (/does not offer an exchange/.test(m)) return new HttpError(409, 'NOT_EXCHANGEABLE', m);
   if (/not found/i.test(m)) return new HttpError(404, 'NOT_FOUND', m);
   if (/Order was not created|Portal refused|Server Error|HTTP 5\d\d/.test(m)) return new HttpError(502, 'PORTAL_ERROR', m);
@@ -166,7 +168,7 @@ async function route(req, res, url) {
   }
 
   let x;
-  if (m('GET', /^\/v1\/statuses$/)) return send(res, 200, { data: { statuses: STATUSES, final: FINAL_STATUSES } });
+  if (m('GET', /^\/v1\/statuses$/)) return send(res, 200, { data: { statuses: STATUSES, final: FINAL_STATUSES, commentTypes: COMMENT_TYPES } });
   if (m('GET', /^\/v1\/branches$/)) {
     const { destination } = await gbl.branches();
     const s = (q.get('q') || '').toLowerCase();
@@ -211,6 +213,11 @@ async function route(req, res, url) {
     return res.end(f.buffer);
   }
   if ((x = m('GET', /^\/v1\/orders\/(\d+)$/))) return send(res, 200, { data: await gbl.orderDetail(x[1]) });
+  if ((x = m('GET', /^\/v1\/orders\/(\d+)\/comments$/))) return send(res, 200, { data: await gbl.comments(x[1]) });
+  if ((x = m('POST', /^\/v1\/orders\/(\d+)\/comments$/))) {
+    const body = await readJson(req);
+    return send(res, 201, { data: await gbl.addComment(x[1], { text: body.text, type: body.type || 'Information' }) });
+  }
   if ((x = m('POST', /^\/v1\/orders\/(\d+)\/exchange$/))) {
     const body = await readJson(req);
     const result = await gbl.exchangeOrder(x[1], { cod: body.cod ?? 0, comment: body.comment ?? '' });

@@ -24,6 +24,8 @@ const SESSION_FILE = process.env.GBL_SESSION_FILE || path.join(HERE, '.session.j
 // The portal's own status vocabulary (from its filter form). In lifecycle order for a normal delivery:
 export const STATUSES = ['Drop Off Order Created', 'Pickup Order Created', 'Sent for Pickup', 'Pickup Complete', 'Dispatched', 'Arrived', 'Returned to Warehouse', 'Sent for Delivery', 'Delivered', 'Returned Delivered', 'Sent to Vendor', 'Order Created', 'Hold', 'Cancelled', 'RTV BRANCH', 'RTV ALL'];
 export const FINAL_STATUSES = ['Delivered', 'Returned Delivered', 'Sent to Vendor', 'Cancelled', 'RTV ALL'];
+// The two kinds the portal's comment box offers. "Actionable" asks Gaau Besi staff to do something.
+export const COMMENT_TYPES = ['Information', 'Actionable'];
 
 // ---------------------------------------------------------------- .env
 function loadEnv() {
@@ -104,6 +106,26 @@ export function parseOrderList(html) {
   return { orders, pages: pageNums.length ? Math.max(...pageNums) : 1, tableFound: true };
 }
 
+// The portal's comment thread on an order (#collapseCommentsList): one card, rows separated by <hr>, newest
+// first. Each row: .card-title = author ("You" for the vendor, otherwise the staff name), <small> = date as the
+// portal prints it, .card-text = the text, and a Reply link whose data-pk is the comment id.
+export function parseComments(html) {
+  const block = (html.match(/id=["']collapseCommentsList["'][\s\S]*?(?=<!--Order Messages-->|id=["']collapseMessages["'])/i) || [])[0] || '';
+  const out = [];
+  for (const row of block.split(/<hr\s*\/?>/i)) {
+    const by = (row.match(/class=["']card-title["'][^>]*>([\s\S]*?)<\/p>/i) || [])[1];
+    const text = (row.match(/class=["']card-text["'][^>]*>([\s\S]*?)<\/p>/i) || [])[1];
+    if (by === undefined || text === undefined) continue;
+    out.push({
+      id: (row.match(/data-pk=["'](\d+)["']/) || [])[1] || null,
+      by: stripTags(by),
+      at: stripTags((row.match(/<small>([\s\S]*?)<\/small>/i) || [])[1] || ''),
+      text: stripTags(text).replace(/\s+/g, ' ').trim(),
+    });
+  }
+  return out;
+}
+
 // /profiles/vendor/order/detail/<id>
 export function parseOrderDetail(html, orderId) {
   const field = (label) => {
@@ -127,6 +149,7 @@ export function parseOrderDetail(html, orderId) {
   // "Order Exchanged. Customer Order: #<replacement>, Vendor Return Order: #<return>".
   const ex = html.match(/(?:<small>([^<]*)<\/small>[\s\S]{0,600}?)?Order Exchanged\.?\s*Customer Order:\s*<a[^>]*detail\/(\d+)[\s\S]*?Vendor Return Order:\s*<a[^>]*detail\/(\d+)/i);
   return {
+    comments: parseComments(html),
     orderId: orderId || (html.match(/id=["']order_iden["'][^>]*>(\d+)</) || [])[1] || null,
     status: history.length ? history[history.length - 1].status : null,
     history,
@@ -453,6 +476,32 @@ export class GBL {
     return { orderId: id, reference: reference ?? current.vendorReference, msg: j.msg };
   }
 
+  // -- the portal's comment thread
+  // Same AJAX the "New +" comment modal uses: POST /profiles/ajax/add-comment/<id> with `comments` (≤500 chars)
+  // and `comment_type` ("Information" for the record, "Actionable" asks Gaau Besi staff to act). JSON reply
+  // {response: "Success", msg}. Returns the refreshed thread so callers see the new entry with its id.
+  async addComment(orderId, { text, type = 'Information' } = {}) {
+    const id = String(orderId).replace(/^SN-?/i, '');
+    if (!/^\d+$/.test(id)) throw new Error(`Expected an order number, got "${orderId}"`);
+    const body = String(text ?? '').trim();
+    if (!body) throw new Error('Comment text is required');
+    if (body.length > 500) throw new Error(`Comment text is too long (${body.length} chars, portal max 500)`);
+    const kind = String(type || 'Information');
+    if (!COMMENT_TYPES.includes(kind)) throw new Error(`Comment type should be one of ${COMMENT_TYPES.join(', ')}, got "${type}"`);
+    const detailPage = `/profiles/vendor/order/detail/${id}`;
+    const r = await this.authedPost(`/profiles/ajax/add-comment/${id}`, { comments: body, comment_type: kind },
+      { csrfPage: detailPage, headers: { 'x-requested-with': 'XMLHttpRequest', accept: 'application/json, text/javascript, */*; q=0.01' } });
+    let j = null; try { j = JSON.parse(r.text); } catch {}
+    if (!j || j.response !== 'Success') throw new Error(`Portal refused the comment (HTTP ${r.status}): ${j?.msg || r.text.slice(0, 200)}`);
+    const after = await this.orderDetail(id);
+    return { orderId: id, type: kind, text: body, msg: j.msg, comments: after.comments };
+  }
+
+  async comments(orderId) {
+    const id = String(orderId).replace(/^SN-?/i, '');
+    return (await this.orderDetail(id)).comments;
+  }
+
   // -- exchange a delivered order
   // The portal's "Exchange Order" action (POST /orders/order-exchange/) creates two new orders in one go: a
   // Customer Order that delivers the replacement (collecting `cod`, 0 if nothing more is owed) and a Vendor
@@ -609,6 +658,8 @@ gbl — create Gaau Besi Logistics delivery orders from the terminal
   node gbl.mjs export report.xlsx [--status …] [--from …] [--to …]   the portal's own spreadsheet export
   node gbl.mjs set-ref 5513889 "#1000" [--instruction "Call before delivery"]   set your reference id on an order
   node gbl.mjs exchange 5513889 [--cod 0] [--comment "wrong size"]   exchange a Delivered order: creates the replacement + return orders
+  node gbl.mjs comment 5513889 "Please call before delivery" [--type Actionable]   post to the order's comment thread on the portal
+  node gbl.mjs comments 5513889 [--json]  read that thread
   node gbl.mjs archive [--json] [--out f.csv]   older orders the portal has archived
   node gbl.mjs statuses                   the portal's status vocabulary
   node gbl.mjs form-fields               debug: show every field name on the create form
@@ -656,6 +707,24 @@ async function main() {
       console.log(res.alreadyExchanged ? `Order ${res.orderId} was already exchanged${res.exchangedAt ? ' on ' + res.exchangedAt : ''}.` : `Order ${res.orderId} exchanged.`);
       console.log(`  Customer (replacement) order: ${res.customerOrder.orderId}${res.customerOrder.trackingCode ? '  tracking ' + res.customerOrder.trackingCode : ''}${res.customerOrder.status ? '  [' + res.customerOrder.status + ']' : ''}`);
       console.log(`  Vendor return order:          ${res.returnOrder.orderId}${res.returnOrder.status ? '  [' + res.returnOrder.status + ']' : ''}`);
+      return;
+    }
+    case 'comment': {
+      const id = args._[1], text = args._[2];
+      if (!id || !text) throw new Error('Usage: comment <orderId> "text" [--type Information|Actionable]');
+      const res = await gbl.addComment(id, { text, type: args.type || 'Information' });
+      if (args.json) { console.log(JSON.stringify(res, null, 2)); return; }
+      console.log(`Comment posted on ${res.orderId} (${res.type}). Portal said: ${res.msg}`);
+      for (const c of res.comments.slice(0, 3)) console.log(`  ${c.at}  ${c.by}: ${c.text}`);
+      return;
+    }
+    case 'comments': {
+      const id = args._[1];
+      if (!id) throw new Error('Usage: comments <orderId> [--json]');
+      const list = await gbl.comments(id);
+      if (args.json) { console.log(JSON.stringify(list, null, 2)); return; }
+      console.log(`${list.length} comment(s) on ${id}`);
+      for (const c of list) console.log(`  ${c.at}  ${c.by}: ${c.text}`);
       return;
     }
     case 'logout': gbl.clearSession(); console.log('Session cleared.'); return;

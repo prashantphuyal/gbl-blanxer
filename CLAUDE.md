@@ -44,6 +44,12 @@ Consumer: the Blanxer admin dashboard (`buggged/blanxer_admin`, `src/features/or
 - Verified read-only against live orders 5680864 / 5666793 (exchanged) and 5694668 / 5694667 (Delivered, exchangeable). The POST path itself was exercised only by the human in the browser (that's what the HARs are) — first dashboard-driven exchange should be watched.
 - Dashboard side (`GblTracking.tsx` + `GblExchange.tsx`): the Exchange button appears only after a **live** refresh returns `Delivered` with `canExchange: true`, and the result is written as a `[GBL] Exchanged…` comment whose labels deliberately avoid `Order:` / `Tracking:` / `Status:` so the original order stays the tracking anchor.
 
+## Comments (2026-09-22, from a HAR capture)
+
+- The portal's "New +" comment box is AJAX: `POST /profiles/ajax/add-comment/<orderId>` with `comments` (≤500) and `comment_type` (`Information` | `Actionable`), JSON `{response: "Success", msg}` — same shape as the add-description call `setReference` uses, so `addComment` reuses `authedPost` with the XHR headers. There's also a reply form (`POST /utils/vendor/reply-comments/` with `pk`, `reply`) — not implemented.
+- The thread renders in `#collapseCommentsList`: one card, rows split by `<hr>`, newest first; `.card-title` author ("You" = vendor), `<small>` date, `.card-text` text, reply link `data-pk` = comment id. `parseComments` reads it; `parseOrderDetail` includes it as `comments`. Gaau Besi staff post status-like notes here ("out for delivery", "phone not reachable"), so the thread is useful to show, not just to write.
+- Dashboard: `GblComments.tsx` (collapsible under the tracking row) shows the thread and posts to it; each sent comment is mirrored to the Blanxer order as `[GBL] Comment sent to Gaau Besi (<type>) on GBL order <id>`. The tracking-comment parsers were tightened to line-start matches so free text can't spoof `Order:` / `Tracking:` / `Status:`.
+
 ## Security posture
 
 - API keys are shared secrets that ship in the dashboard bundle, so anyone who opens the admin can read them. Mitigation is server-side: set `CORS_ORIGINS` in the server `.env` to the admin origins (it was `*` as of 2026-09-22 — still to do). The proper fix is a proxy route in the Blanxer backend holding the keys.

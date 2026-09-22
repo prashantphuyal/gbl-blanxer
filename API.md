@@ -205,6 +205,24 @@ GET /v1/orders/filter?status=Delivered&from=2026-09-01&to=2026-09-30
 Same filters, but returns the portal's own spreadsheet:
 `Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`, `Content-Disposition: attachment; filename="gbl-orders-2026-09-05.xlsx"`.
 
+### `GET /v1/orders/:id/comments` — the portal's comment thread
+The vendor ↔ Gaau Besi staff thread on the order, newest first. `by` is `"You"` for the vendor's own comments. The same array is included on `GET /v1/orders/:id` as `comments`.
+```json
+{ "data": [
+  { "id": "21783320", "by": "You",            "at": "Sept. 22, 2026, 7:41 p.m.", "text": "COD 3000 gardinu hai" },
+  { "id": "21713816", "by": "Gaaubesi Staff", "at": "Sept. 21, 2026, 9:37 a.m.", "text": "This order is out for delivery with our Gaaubesi Staff." }
+] }
+```
+
+### `POST /v1/orders/:id/comments` — comment to Gaau Besi
+```json
+{ "text": "Please call before delivery", "type": "Actionable" }   // text required, ≤ 500 chars; type defaults to "Information"
+```
+`Information` is for the record; `Actionable` asks Gaau Besi staff to act on it (the two options the portal's own comment box offers, also listed in `GET /v1/statuses` → `commentTypes`). `201`:
+```json
+{ "data": { "orderId": "5694178", "type": "Actionable", "text": "Please call before delivery", "msg": "…portal message…", "comments": [ …refreshed thread, newest first… ] } }
+```
+
 ### `POST /v1/orders/:id/exchange` — exchange a delivered order
 The portal's "Exchange Order" action. Allowed only on a **Delivered** order that has not been exchanged or refunded (`GET /v1/orders/:id` → `canExchange: true`). In one step the portal creates a **replacement delivery to the customer** (collecting `cod`) and a **return order** bringing the original item back to you; the original order keeps its Delivered status.
 ```json
