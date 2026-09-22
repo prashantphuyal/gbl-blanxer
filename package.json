@@ -1,0 +1,9 @@
+{
+  "name": "gaaubesi-delivery",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Create Gaau Besi Logistics delivery orders from the terminal or from your own code",
+  "bin": { "gbl": "./gbl.mjs" },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,6 @@
+.env
+.session.json
+.session.*.json
+tenants.json
+*.results.csv
+node_modules/

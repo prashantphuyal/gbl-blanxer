@@ -1,0 +1,2299 @@
+{
+ "_note": "Gaau Besi branch ids, scraped from the vendor portal filter form on 2026-09-05. The tool reads the live list; this file is a human reference.",
+ "statuses": [
+  "Drop Off Order Created",
+  "Pickup Order Created",
+  "Sent for Pickup",
+  "Pickup Complete",
+  "Dispatched",
+  "Arrived",
+  "Returned to Warehouse",
+  "Sent for Delivery",
+  "Delivered",
+  "Returned Delivered",
+  "Sent to Vendor",
+  "Order Created",
+  "Hold",
+  "Cancelled",
+  "RTV BRANCH",
+  "RTV ALL"
+ ],
+ "branches": [
+  {
+   "id": 108,
+   "name": "4 NO JEETPUR"
+  },
+  {
+   "id": 185,
+   "name": "AANBU KHAIRENI TANAHU"
+  },
+  {
+   "id": 474,
+   "name": "AARUGHAT"
+  },
+  {
+   "id": 199,
+   "name": "ADJUSTMENT"
+  },
+  {
+   "id": 503,
+   "name": "AIREE KANCHANPUR"
+  },
+  {
+   "id": 442,
+   "name": "AITABARE MORANG"
+  },
+  {
+   "id": 439,
+   "name": "AMARAI ARGHAKHANCHI"
+  },
+  {
+   "id": 475,
+   "name": "AMARDAHA"
+  },
+  {
+   "id": 37,
+   "name": "AMARGADHI"
+  },
+  {
+   "id": 384,
+   "name": "AMLEKHGUNJ"
+  },
+  {
+   "id": 251,
+   "name": "AMUWA"
+  },
+  {
+   "id": 515,
+   "name": "ARJUN CHAUPARI"
+  },
+  {
+   "id": 388,
+   "name": "ARNAHA"
+  },
+  {
+   "id": 161,
+   "name": "ARUNKHOLA"
+  },
+  {
+   "id": 490,
+   "name": "ARYA BHANJYANG"
+  },
+  {
+   "id": 524,
+   "name": "ASTHAM VILLAGE"
+  },
+  {
+   "id": 14,
+   "name": "ATTARIYA"
+  },
+  {
+   "id": 444,
+   "name": "AURABANI"
+  },
+  {
+   "id": 491,
+   "name": "AURAHI DHANUSHA"
+  },
+  {
+   "id": 338,
+   "name": "AURAHI MAHOTTARI"
+  },
+  {
+   "id": 493,
+   "name": "AURAIYA"
+  },
+  {
+   "id": 494,
+   "name": "BADIGAD"
+  },
+  {
+   "id": 416,
+   "name": "BADNIHAR"
+  },
+  {
+   "id": 15,
+   "name": "BAGLUNG"
+  },
+  {
+   "id": 460,
+   "name": "BAGMARA"
+  },
+  {
+   "id": 511,
+   "name": "BAGTHALA BAJHANG"
+  },
+  {
+   "id": 482,
+   "name": "BAHADURGUNJ"
+  },
+  {
+   "id": 307,
+   "name": "BAHRABISE"
+  },
+  {
+   "id": 385,
+   "name": "BAHUNDANGI"
+  },
+  {
+   "id": 443,
+   "name": "BAHUNI"
+  },
+  {
+   "id": 513,
+   "name": "BAIDAULI"
+  },
+  {
+   "id": 456,
+   "name": "BAIGUNDHURA JHAPA"
+  },
+  {
+   "id": 495,
+   "name": "BAISJANGAR TANAHUN"
+  },
+  {
+   "id": 418,
+   "name": "BALAWA"
+  },
+  {
+   "id": 314,
+   "name": "BALETAXAR"
+  },
+  {
+   "id": 264,
+   "name": "BALKUMARI"
+  },
+  {
+   "id": 469,
+   "name": "BAMKA"
+  },
+  {
+   "id": 276,
+   "name": "BANDIPUR TANAHUN"
+  },
+  {
+   "id": 16,
+   "name": "BANEPA"
+  },
+  {
+   "id": 496,
+   "name": "BANI"
+  },
+  {
+   "id": 156,
+   "name": "BANIYANI JHAPA"
+  },
+  {
+   "id": 497,
+   "name": "BANKUL"
+  },
+  {
+   "id": 17,
+   "name": "BANSAGADHI"
+  },
+  {
+   "id": 406,
+   "name": "BANSBARI MORANG"
+  },
+  {
+   "id": 267,
+   "name": "BARAHATHAWA SARLAHI"
+  },
+  {
+   "id": 18,
+   "name": "BARDAGHAT"
+  },
+  {
+   "id": 19,
+   "name": "BARDIBAS"
+  },
+  {
+   "id": 377,
+   "name": "BARIYAPATTI SIRAHA"
+  },
+  {
+   "id": 407,
+   "name": "BARIYARPUR"
+  },
+  {
+   "id": 401,
+   "name": "BARJU SUNSARI"
+  },
+  {
+   "id": 498,
+   "name": "BARPAK"
+  },
+  {
+   "id": 437,
+   "name": "BASABASAHI"
+  },
+  {
+   "id": 470,
+   "name": "BASANTAPUR BAZAR"
+  },
+  {
+   "id": 310,
+   "name": "BASANTAPUR TERHATHUM"
+  },
+  {
+   "id": 479,
+   "name": "BASGADI RUPANDEHI"
+  },
+  {
+   "id": 397,
+   "name": "BASTIPUR"
+  },
+  {
+   "id": 464,
+   "name": "BASTIPUR MAKAWANPUR"
+  },
+  {
+   "id": 331,
+   "name": "BASUNDHARA"
+  },
+  {
+   "id": 408,
+   "name": "BATESHWOR"
+  },
+  {
+   "id": 154,
+   "name": "BATTAR BAZAR"
+  },
+  {
+   "id": 20,
+   "name": "BAUNIYA"
+  },
+  {
+   "id": 398,
+   "name": "BAYALBAS"
+  },
+  {
+   "id": 512,
+   "name": "BELA"
+  },
+  {
+   "id": 499,
+   "name": "BELATARI"
+  },
+  {
+   "id": 122,
+   "name": "BELAURI"
+  },
+  {
+   "id": 149,
+   "name": "BELBARI"
+  },
+  {
+   "id": 265,
+   "name": "BELDANDI KANCHANPUR"
+  },
+  {
+   "id": 295,
+   "name": "BELDANGI JHAPA"
+  },
+  {
+   "id": 433,
+   "name": "BELSOT"
+  },
+  {
+   "id": 176,
+   "name": "BELTAR UDAYAPUR"
+  },
+  {
+   "id": 21,
+   "name": "BENI"
+  },
+  {
+   "id": 74,
+   "name": "BESI SAHAR"
+  },
+  {
+   "id": 22,
+   "name": "BHADRAPUR"
+  },
+  {
+   "id": 378,
+   "name": "BHAGWANPUR SIRAHA"
+  },
+  {
+   "id": 23,
+   "name": "BHAIRAHAWA"
+  },
+  {
+   "id": 24,
+   "name": "BHAJANI"
+  },
+  {
+   "id": 303,
+   "name": "BHAKTAPUR LOKANTHALI"
+  },
+  {
+   "id": 305,
+   "name": "BHAKTAPUR1"
+  },
+  {
+   "id": 222,
+   "name": "BHAKUNDE BESI KAVRE"
+  },
+  {
+   "id": 25,
+   "name": "BHALUBANG"
+  },
+  {
+   "id": 323,
+   "name": "BHALWARI RUPANDEHI"
+  },
+  {
+   "id": 272,
+   "name": "BHANDARA CHITWAN"
+  },
+  {
+   "id": 424,
+   "name": "BHANGAHA"
+  },
+  {
+   "id": 298,
+   "name": "BHANTABARI SUNSARI"
+  },
+  {
+   "id": 257,
+   "name": "BHARATPUR"
+  },
+  {
+   "id": 297,
+   "name": "BHEDETAR SUNSARI"
+  },
+  {
+   "id": 229,
+   "name": "BHIMAD TANAHU"
+  },
+  {
+   "id": 209,
+   "name": "BHIMAN SINDHULI"
+  },
+  {
+   "id": 467,
+   "name": "BHIMPHEDI"
+  },
+  {
+   "id": 329,
+   "name": "BHINGRI PYUTHAN"
+  },
+  {
+   "id": 197,
+   "name": "BHOJPUR"
+  },
+  {
+   "id": 447,
+   "name": "BHOKRAHA"
+  },
+  {
+   "id": 487,
+   "name": "BHOTETAR"
+  },
+  {
+   "id": 501,
+   "name": "BHUJRUNGKHOLA"
+  },
+  {
+   "id": 26,
+   "name": "BHURIGOAN"
+  },
+  {
+   "id": 550,
+   "name": "BIBLATE BAZAR"
+  },
+  {
+   "id": 146,
+   "name": "BIDUR"
+  },
+  {
+   "id": 386,
+   "name": "BINDABASINI PARSA"
+  },
+  {
+   "id": 27,
+   "name": "BIRATCHOWK"
+  },
+  {
+   "id": 28,
+   "name": "BIRATNAGAR"
+  },
+  {
+   "id": 341,
+   "name": "BIRENDRA BAZAR DHANUSHA"
+  },
+  {
+   "id": 29,
+   "name": "BIRGUNJ"
+  },
+  {
+   "id": 30,
+   "name": "BIRTAMOD"
+  },
+  {
+   "id": 523,
+   "name": "BIRUWA"
+  },
+  {
+   "id": 389,
+   "name": "BISHNUPUR SAPTARI"
+  },
+  {
+   "id": 375,
+   "name": "BISHNUPUR SIRAHA"
+  },
+  {
+   "id": 284,
+   "name": "BODEBARSAIN SAPTARI"
+  },
+  {
+   "id": 427,
+   "name": "BRAHAMPURI"
+  },
+  {
+   "id": 364,
+   "name": "BRAHMADEV BAZAR"
+  },
+  {
+   "id": 160,
+   "name": "BUDHABARE"
+  },
+  {
+   "id": 324,
+   "name": "BUDOR DOTI"
+  },
+  {
+   "id": 500,
+   "name": "BULINGTAR"
+  },
+  {
+   "id": 31,
+   "name": "BURTIBANG"
+  },
+  {
+   "id": 504,
+   "name": "BUTTABARI JHAPA"
+  },
+  {
+   "id": 32,
+   "name": "BUTWAL"
+  },
+  {
+   "id": 244,
+   "name": "Bus Park"
+  },
+  {
+   "id": 175,
+   "name": "CHAINPUR BAJHANG"
+  },
+  {
+   "id": 195,
+   "name": "CHAINPUR SANKHUWASABHA"
+  },
+  {
+   "id": 402,
+   "name": "CHAKARGHATTI"
+  },
+  {
+   "id": 505,
+   "name": "CHAKCHAKE"
+  },
+  {
+   "id": 428,
+   "name": "CHAKRAGHATTA SARLAHI"
+  },
+  {
+   "id": 234,
+   "name": "CHAME MANANG"
+  },
+  {
+   "id": 253,
+   "name": "CHANAULI"
+  },
+  {
+   "id": 115,
+   "name": "CHANDRANIGAHAPUR"
+  },
+  {
+   "id": 33,
+   "name": "CHANDRAUTA"
+  },
+  {
+   "id": 312,
+   "name": "CHANGUNARAYAN BHAKTAPUR"
+  },
+  {
+   "id": 423,
+   "name": "CHANHI BAZAR"
+  },
+  {
+   "id": 237,
+   "name": "CHAPAGAUN"
+  },
+  {
+   "id": 34,
+   "name": "CHARAALI"
+  },
+  {
+   "id": 404,
+   "name": "CHARANGE RUPANDEHI"
+  },
+  {
+   "id": 143,
+   "name": "CHARIKOT"
+  },
+  {
+   "id": 252,
+   "name": "CHATARA"
+  },
+  {
+   "id": 527,
+   "name": "CHAUGHADA BAZAR"
+  },
+  {
+   "id": 208,
+   "name": "CHAUMALA"
+  },
+  {
+   "id": 262,
+   "name": "CHAUTARA"
+  },
+  {
+   "id": 508,
+   "name": "CHHATAR SUKRABERE"
+  },
+  {
+   "id": 517,
+   "name": "CHIDIKA"
+  },
+  {
+   "id": 35,
+   "name": "CHINCHU"
+  },
+  {
+   "id": 36,
+   "name": "CHISAPANI"
+  },
+  {
+   "id": 166,
+   "name": "CHORMARA"
+  },
+  {
+   "id": 362,
+   "name": "CHULACHULI ILLAM"
+  },
+  {
+   "id": 518,
+   "name": "CHYAMA"
+  },
+  {
+   "id": 358,
+   "name": "DAIJEE KANCHANPUR"
+  },
+  {
+   "id": 131,
+   "name": "DAILEKH BAZAR"
+  },
+  {
+   "id": 519,
+   "name": "DAKAHA"
+  },
+  {
+   "id": 227,
+   "name": "DAKSHINKALI"
+  },
+  {
+   "id": 167,
+   "name": "DALDALE"
+  },
+  {
+   "id": 38,
+   "name": "DAMAK"
+  },
+  {
+   "id": 221,
+   "name": "DAMAN"
+  },
+  {
+   "id": 357,
+   "name": "DAMAR CHOWK RAUTAHAT"
+  },
+  {
+   "id": 39,
+   "name": "DAMAULI"
+  },
+  {
+   "id": 441,
+   "name": "DAMRABHITTA"
+  },
+  {
+   "id": 520,
+   "name": "DANABARI"
+  },
+  {
+   "id": 463,
+   "name": "DANDA BAZAR"
+  },
+  {
+   "id": 181,
+   "name": "DARCHULA KHALANGA"
+  },
+  {
+   "id": 301,
+   "name": "DARWANG MYAGDI"
+  },
+  {
+   "id": 319,
+   "name": "DASDHUNGA"
+  },
+  {
+   "id": 218,
+   "name": "DEAD"
+  },
+  {
+   "id": 521,
+   "name": "DEVTAL BENAULI"
+  },
+  {
+   "id": 445,
+   "name": "DEWANGANJ"
+  },
+  {
+   "id": 40,
+   "name": "DHADING BESI"
+  },
+  {
+   "id": 216,
+   "name": "DHAKDAI RUPANDEHI"
+  },
+  {
+   "id": 486,
+   "name": "DHAKERI"
+  },
+  {
+   "id": 41,
+   "name": "DHALKEBAR"
+  },
+  {
+   "id": 42,
+   "name": "DHANGADHI"
+  },
+  {
+   "id": 343,
+   "name": "DHANGADHIMAI SIRAHA"
+  },
+  {
+   "id": 429,
+   "name": "DHANKAUL"
+  },
+  {
+   "id": 43,
+   "name": "DHANKUTA"
+  },
+  {
+   "id": 342,
+   "name": "DHANUSADHAM"
+  },
+  {
+   "id": 44,
+   "name": "DHARAN"
+  },
+  {
+   "id": 531,
+   "name": "DHARKE"
+  },
+  {
+   "id": 522,
+   "name": "DHORCHAUR"
+  },
+  {
+   "id": 45,
+   "name": "DHULABARI"
+  },
+  {
+   "id": 46,
+   "name": "DHULIKHEL"
+  },
+  {
+   "id": 232,
+   "name": "DHUNCHE RASUWA"
+  },
+  {
+   "id": 196,
+   "name": "DIKTEL KHOTANG"
+  },
+  {
+   "id": 422,
+   "name": "DIMAN"
+  },
+  {
+   "id": 198,
+   "name": "DINGLA BHOJPUR"
+  },
+  {
+   "id": 150,
+   "name": "DIPAYAL BAZAR"
+  },
+  {
+   "id": 183,
+   "name": "DODHARA CHANDANI KANCHANPUR"
+  },
+  {
+   "id": 225,
+   "name": "DOLALGHAT KAVRE"
+  },
+  {
+   "id": 164,
+   "name": "DUDHAULI SINDHULI"
+  },
+  {
+   "id": 534,
+   "name": "DUDUWA"
+  },
+  {
+   "id": 48,
+   "name": "DUHABI"
+  },
+  {
+   "id": 309,
+   "name": "DUIPIPLE"
+  },
+  {
+   "id": 186,
+   "name": "DULEGAUNDA TANAHU"
+  },
+  {
+   "id": 130,
+   "name": "DULLU"
+  },
+  {
+   "id": 535,
+   "name": "DUMARI KALYANPUR"
+  },
+  {
+   "id": 163,
+   "name": "DUMKIBAS"
+  },
+  {
+   "id": 47,
+   "name": "DUMRE"
+  },
+  {
+   "id": 233,
+   "name": "DUNAI DOLPA"
+  },
+  {
+   "id": 538,
+   "name": "DURGAPHAT"
+  },
+  {
+   "id": 539,
+   "name": "DURGAULI"
+  },
+  {
+   "id": 540,
+   "name": "EKADARA"
+  },
+  {
+   "id": 140,
+   "name": "FIKKAL"
+  },
+  {
+   "id": 457,
+   "name": "GADDA CHAUKI"
+  },
+  {
+   "id": 380,
+   "name": "GADHAWA"
+  },
+  {
+   "id": 49,
+   "name": "GAIDAKOT"
+  },
+  {
+   "id": 50,
+   "name": "GAIGHAT"
+  },
+  {
+   "id": 333,
+   "name": "GAIR SARLAHI"
+  },
+  {
+   "id": 261,
+   "name": "GAJURI"
+  },
+  {
+   "id": 328,
+   "name": "GALCHI"
+  },
+  {
+   "id": 51,
+   "name": "GALKOT"
+  },
+  {
+   "id": 230,
+   "name": "GAMGADHI MUGU"
+  },
+  {
+   "id": 436,
+   "name": "GANESHPUR KAPILBASTU"
+  },
+  {
+   "id": 376,
+   "name": "GANESHPUR SIRAHA"
+  },
+  {
+   "id": 405,
+   "name": "GARAMANI JHAPA"
+  },
+  {
+   "id": 249,
+   "name": "GARUDA"
+  },
+  {
+   "id": 114,
+   "name": "GAUR"
+  },
+  {
+   "id": 147,
+   "name": "GAURADAHA"
+  },
+  {
+   "id": 162,
+   "name": "GAURIGANJ"
+  },
+  {
+   "id": 184,
+   "name": "GAUSHALA MAHOTTARI"
+  },
+  {
+   "id": 370,
+   "name": "GETA KAILALI"
+  },
+  {
+   "id": 507,
+   "name": "GHARCHUWA KAILALI"
+  },
+  {
+   "id": 52,
+   "name": "GHORAHI"
+  },
+  {
+   "id": 334,
+   "name": "GODAITA SARLAHI"
+  },
+  {
+   "id": 373,
+   "name": "GODAWARI KAILALI"
+  },
+  {
+   "id": 238,
+   "name": "GODAWARI LALITPUR"
+  },
+  {
+   "id": 325,
+   "name": "GOGALI DANG"
+  },
+  {
+   "id": 180,
+   "name": "GOKULESHWOR DARCHULA"
+  },
+  {
+   "id": 112,
+   "name": "GOLBAZAR"
+  },
+  {
+   "id": 361,
+   "name": "GOLDHAP JHAPA"
+  },
+  {
+   "id": 454,
+   "name": "GOLDUBA"
+  },
+  {
+   "id": 212,
+   "name": "GOPIGUNJ JAMUNIYA"
+  },
+  {
+   "id": 53,
+   "name": "GORKHA BAZAR"
+  },
+  {
+   "id": 126,
+   "name": "GORUSINGE"
+  },
+  {
+   "id": 182,
+   "name": "GOTHALAPANI BAITADI"
+  },
+  {
+   "id": 135,
+   "name": "GULARIYA"
+  },
+  {
+   "id": 277,
+   "name": "GULARIYA KANCHANPUR"
+  },
+  {
+   "id": 395,
+   "name": "HAKPARA"
+  },
+  {
+   "id": 174,
+   "name": "HALDIBARI JHAPA"
+  },
+  {
+   "id": 432,
+   "name": "HALESI"
+  },
+  {
+   "id": 353,
+   "name": "HANUMANNAGR SAPTARI"
+  },
+  {
+   "id": 381,
+   "name": "HAPURE"
+  },
+  {
+   "id": 446,
+   "name": "HARINAGRA"
+  },
+  {
+   "id": 345,
+   "name": "HARIPUR SARLAHI"
+  },
+  {
+   "id": 134,
+   "name": "HARIWAN"
+  },
+  {
+   "id": 269,
+   "name": "HARKAPUR 16 NO"
+  },
+  {
+   "id": 541,
+   "name": "HARNAIYA"
+  },
+  {
+   "id": 542,
+   "name": "HARTHOK"
+  },
+  {
+   "id": 372,
+   "name": "HASULIYA KAILALI"
+  },
+  {
+   "id": 528,
+   "name": "HATIYA"
+  },
+  {
+   "id": 55,
+   "name": "HEAD OFFICE"
+  },
+  {
+   "id": 282,
+   "name": "HEAD OFFICE (BHAKTAPUR)"
+  },
+  {
+   "id": 280,
+   "name": "HEAD OFFICE (KATHMANDU)"
+  },
+  {
+   "id": 281,
+   "name": "HEAD OFFICE (LALITPUR)"
+  },
+  {
+   "id": 414,
+   "name": "HEKULI"
+  },
+  {
+   "id": 124,
+   "name": "HEMJA"
+  },
+  {
+   "id": 56,
+   "name": "HETAUDA"
+  },
+  {
+   "id": 129,
+   "name": "HILE"
+  },
+  {
+   "id": 526,
+   "name": "HOLERI"
+  },
+  {
+   "id": 57,
+   "name": "ILLAM"
+  },
+  {
+   "id": 348,
+   "name": "IMILIYA KAPILBASTU"
+  },
+  {
+   "id": 58,
+   "name": "INARUWA"
+  },
+  {
+   "id": 59,
+   "name": "ITAHARI"
+  },
+  {
+   "id": 387,
+   "name": "JAGARNATHPUR"
+  },
+  {
+   "id": 360,
+   "name": "JAGATI BHAKTAPUR"
+  },
+  {
+   "id": 274,
+   "name": "JAGATPUR CHITWAN"
+  },
+  {
+   "id": 488,
+   "name": "JAHADA"
+  },
+  {
+   "id": 60,
+   "name": "JAJARKOT KHALANGA"
+  },
+  {
+   "id": 142,
+   "name": "JALESHWOR"
+  },
+  {
+   "id": 61,
+   "name": "JANAKPUR"
+  },
+  {
+   "id": 471,
+   "name": "JANGRAHAWA"
+  },
+  {
+   "id": 313,
+   "name": "JAYANAGAR BARDIYA"
+  },
+  {
+   "id": 62,
+   "name": "JEETPUR BARA"
+  },
+  {
+   "id": 123,
+   "name": "JHALARI"
+  },
+  {
+   "id": 318,
+   "name": "JHAPA BAZAR"
+  },
+  {
+   "id": 213,
+   "name": "JHILJHILE JHAPA"
+  },
+  {
+   "id": 473,
+   "name": "JHULNETA BAZAR"
+  },
+  {
+   "id": 294,
+   "name": "JHUMKA SUNSARI"
+  },
+  {
+   "id": 543,
+   "name": "JHYALBAS"
+  },
+  {
+   "id": 190,
+   "name": "JIRI DOLAKHA"
+  },
+  {
+   "id": 148,
+   "name": "JIRIKHIMTI"
+  },
+  {
+   "id": 544,
+   "name": "JOGBUDA"
+  },
+  {
+   "id": 193,
+   "name": "JOGIKUTI"
+  },
+  {
+   "id": 63,
+   "name": "JOMSOM"
+  },
+  {
+   "id": 506,
+   "name": "JONAPUR"
+  },
+  {
+   "id": 211,
+   "name": "JORPOKHARI PANCHTHAR"
+  },
+  {
+   "id": 64,
+   "name": "JOSHIPUR"
+  },
+  {
+   "id": 315,
+   "name": "JUGEDA KAILALI"
+  },
+  {
+   "id": 321,
+   "name": "JUGEDI CHITWAN"
+  },
+  {
+   "id": 516,
+   "name": "JUGLE"
+  },
+  {
+   "id": 65,
+   "name": "JUMLA KHALANGA"
+  },
+  {
+   "id": 337,
+   "name": "KADMAHA SAPTARI"
+  },
+  {
+   "id": 66,
+   "name": "KAKARBHITTA"
+  },
+  {
+   "id": 285,
+   "name": "KALABANJAR"
+  },
+  {
+   "id": 67,
+   "name": "KALAIYA"
+  },
+  {
+   "id": 263,
+   "name": "KALANKI"
+  },
+  {
+   "id": 545,
+   "name": "KALUWAPUR"
+  },
+  {
+   "id": 283,
+   "name": "KALYANPUR SAPTARI"
+  },
+  {
+   "id": 326,
+   "name": "KALYANPUR SIRAHA"
+  },
+  {
+   "id": 255,
+   "name": "KAMAL BAZAR"
+  },
+  {
+   "id": 136,
+   "name": "KANCHANPUR SAPTARI"
+  },
+  {
+   "id": 320,
+   "name": "KANCHI BAZAR"
+  },
+  {
+   "id": 352,
+   "name": "KANEPOKHARI"
+  },
+  {
+   "id": 410,
+   "name": "KANYAM"
+  },
+  {
+   "id": 489,
+   "name": "KAPURKOT"
+  },
+  {
+   "id": 449,
+   "name": "KARSIYA"
+  },
+  {
+   "id": 366,
+   "name": "KASKI NAUDANDA"
+  },
+  {
+   "id": 448,
+   "name": "KATAHARI MORANG"
+  },
+  {
+   "id": 554,
+   "name": "KATAHARIYA"
+  },
+  {
+   "id": 141,
+   "name": "KATARI"
+  },
+  {
+   "id": 430,
+   "name": "KAUDENA"
+  },
+  {
+   "id": 69,
+   "name": "KAWASOTI"
+  },
+  {
+   "id": 170,
+   "name": "KECHANA JHAPA"
+  },
+  {
+   "id": 291,
+   "name": "KERABARI MORANG"
+  },
+  {
+   "id": 296,
+   "name": "KERKHA JHAPA"
+  },
+  {
+   "id": 217,
+   "name": "KHAIRENI RUPANDEHI"
+  },
+  {
+   "id": 247,
+   "name": "KHAJURA"
+  },
+  {
+   "id": 481,
+   "name": "KHANA"
+  },
+  {
+   "id": 555,
+   "name": "KHANDANDA"
+  },
+  {
+   "id": 206,
+   "name": "KHANDBARI"
+  },
+  {
+   "id": 426,
+   "name": "KHAYARMARA"
+  },
+  {
+   "id": 510,
+   "name": "KHODPE"
+  },
+  {
+   "id": 461,
+   "name": "KHUDI BAZAR"
+  },
+  {
+   "id": 173,
+   "name": "KHUDUNABARI JHAPA"
+  },
+  {
+   "id": 465,
+   "name": "KHURKHURE CHITWAN"
+  },
+  {
+   "id": 289,
+   "name": "KHURKOT"
+  },
+  {
+   "id": 70,
+   "name": "KOHALPUR"
+  },
+  {
+   "id": 292,
+   "name": "KOLHABI BAZAR"
+  },
+  {
+   "id": 127,
+   "name": "KOLTI"
+  },
+  {
+   "id": 214,
+   "name": "KOTIHAWA"
+  },
+  {
+   "id": 250,
+   "name": "KRISHNANAGAR"
+  },
+  {
+   "id": 557,
+   "name": "KRISHNAPUR"
+  },
+  {
+   "id": 532,
+   "name": "KUNTABESI"
+  },
+  {
+   "id": 476,
+   "name": "KURINTAR"
+  },
+  {
+   "id": 558,
+   "name": "KUSHMISHERA"
+  },
+  {
+   "id": 71,
+   "name": "KUSMA"
+  },
+  {
+   "id": 435,
+   "name": "LABANI"
+  },
+  {
+   "id": 72,
+   "name": "LAHAN"
+  },
+  {
+   "id": 117,
+   "name": "LALBANDI"
+  },
+  {
+   "id": 458,
+   "name": "LALJHADI"
+  },
+  {
+   "id": 73,
+   "name": "LAMAHI"
+  },
+  {
+   "id": 76,
+   "name": "LAMKI"
+  },
+  {
+   "id": 374,
+   "name": "LAUKAHI SUNSARI"
+  },
+  {
+   "id": 559,
+   "name": "LAXMIMARGA"
+  },
+  {
+   "id": 172,
+   "name": "LAXMIPUR JHAPA"
+  },
+  {
+   "id": 392,
+   "name": "LAXMIPUR PATARI"
+  },
+  {
+   "id": 77,
+   "name": "LEKHNATH"
+  },
+  {
+   "id": 308,
+   "name": "LELE LALITPUR"
+  },
+  {
+   "id": 260,
+   "name": "LETANG"
+  },
+  {
+   "id": 144,
+   "name": "LIWANG"
+  },
+  {
+   "id": 560,
+   "name": "LOHARPATTI"
+  },
+  {
+   "id": 548,
+   "name": "LOKAHA"
+  },
+  {
+   "id": 270,
+   "name": "LOTHAR CHITWAN"
+  },
+  {
+   "id": 279,
+   "name": "LOTSE BUSPARK"
+  },
+  {
+   "id": 228,
+   "name": "LUBHU LAMATAR"
+  },
+  {
+   "id": 413,
+   "name": "LUHAM"
+  },
+  {
+   "id": 215,
+   "name": "LUMBINI BAZAR"
+  },
+  {
+   "id": 157,
+   "name": "MADHUMALLA MORANG"
+  },
+  {
+   "id": 78,
+   "name": "MADI"
+  },
+  {
+   "id": 566,
+   "name": "MADI PALPA"
+  },
+  {
+   "id": 368,
+   "name": "MAHADEVA SAPTARI"
+  },
+  {
+   "id": 359,
+   "name": "MAHARAJGANJ KAPILBASTU"
+  },
+  {
+   "id": 79,
+   "name": "MAHENDRANAGAR"
+  },
+  {
+   "id": 120,
+   "name": "MAHENDRANAGAR DHANUSA"
+  },
+  {
+   "id": 440,
+   "name": "MAHESHPUR THUTHIBARI"
+  },
+  {
+   "id": 567,
+   "name": "MAHESHWORI"
+  },
+  {
+   "id": 568,
+   "name": "MAHOTTARI"
+  },
+  {
+   "id": 393,
+   "name": "MAHULI"
+  },
+  {
+   "id": 452,
+   "name": "MAIDHAR JHAPA"
+  },
+  {
+   "id": 347,
+   "name": "MAINA POKHAR BARDIYA"
+  },
+  {
+   "id": 304,
+   "name": "MAINAPOKHARI DOLAKHA"
+  },
+  {
+   "id": 514,
+   "name": "MAJUWA"
+  },
+  {
+   "id": 529,
+   "name": "MAKWANPUR GADHI"
+  },
+  {
+   "id": 119,
+   "name": "MALANGWA"
+  },
+  {
+   "id": 179,
+   "name": "MALEKHU"
+  },
+  {
+   "id": 223,
+   "name": "MANAHARI MAKWANPUR"
+  },
+  {
+   "id": 419,
+   "name": "MANARA"
+  },
+  {
+   "id": 569,
+   "name": "MANEBHANJYANG SANK"
+  },
+  {
+   "id": 316,
+   "name": "MANGALBARE ILLAM"
+  },
+  {
+   "id": 80,
+   "name": "MANGALSEN"
+  },
+  {
+   "id": 111,
+   "name": "MANIGRAM"
+  },
+  {
+   "id": 68,
+   "name": "MANMA"
+  },
+  {
+   "id": 133,
+   "name": "MANTHALI"
+  },
+  {
+   "id": 570,
+   "name": "MARINKHOLA"
+  },
+  {
+   "id": 536,
+   "name": "MARPHA MUSTANG"
+  },
+  {
+   "id": 200,
+   "name": "MARTADI"
+  },
+  {
+   "id": 81,
+   "name": "MASURIYA"
+  },
+  {
+   "id": 409,
+   "name": "MATIHANI"
+  },
+  {
+   "id": 547,
+   "name": "MATSARI"
+  },
+  {
+   "id": 415,
+   "name": "MAULAPUR"
+  },
+  {
+   "id": 273,
+   "name": "MEGHAULI CHITWAN"
+  },
+  {
+   "id": 169,
+   "name": "MEHELKUNA SURKHET"
+  },
+  {
+   "id": 224,
+   "name": "MELAMCHI"
+  },
+  {
+   "id": 509,
+   "name": "MILANCHOWK"
+  },
+  {
+   "id": 113,
+   "name": "MIRCHAIYA"
+  },
+  {
+   "id": 571,
+   "name": "MIRMIPHAT"
+  },
+  {
+   "id": 194,
+   "name": "MOTIPUR"
+  },
+  {
+   "id": 110,
+   "name": "MOURIGHAT"
+  },
+  {
+   "id": 240,
+   "name": "MUGLING"
+  },
+  {
+   "id": 537,
+   "name": "MUKTINATH MUSTANG"
+  },
+  {
+   "id": 468,
+   "name": "MULPANI"
+  },
+  {
+   "id": 192,
+   "name": "MURGIYA"
+  },
+  {
+   "id": 178,
+   "name": "MUSIKOT"
+  },
+  {
+   "id": 151,
+   "name": "MYANGLUNG BAZAR"
+  },
+  {
+   "id": 330,
+   "name": "Mahalaxmisthan Lalitpur"
+  },
+  {
+   "id": 355,
+   "name": "NAGARAIN DHANUSHA"
+  },
+  {
+   "id": 236,
+   "name": "NAGARKOT"
+  },
+  {
+   "id": 306,
+   "name": "NAGDHUNGA"
+  },
+  {
+   "id": 572,
+   "name": "NALAGAD KALIMATI"
+  },
+  {
+   "id": 396,
+   "name": "NARAHA"
+  },
+  {
+   "id": 477,
+   "name": "NARAHI CHOWK"
+  },
+  {
+   "id": 82,
+   "name": "NARAYANGARH"
+  },
+  {
+   "id": 246,
+   "name": "NARAYANPUR"
+  },
+  {
+   "id": 290,
+   "name": "NAUBISE"
+  },
+  {
+   "id": 573,
+   "name": "NAUMULE"
+  },
+  {
+   "id": 275,
+   "name": "NAYAPUL KUSMA"
+  },
+  {
+   "id": 83,
+   "name": "NEPALGUNJ"
+  },
+  {
+   "id": 159,
+   "name": "NEPALTAR ILLAM"
+  },
+  {
+   "id": 363,
+   "name": "NETA CHOWK MORANG"
+  },
+  {
+   "id": 137,
+   "name": "NIJGADH"
+  },
+  {
+   "id": 243,
+   "name": "New Road"
+  },
+  {
+   "id": 371,
+   "name": "ODARI KAPILBASTU"
+  },
+  {
+   "id": 165,
+   "name": "OKHALDHUNGA"
+  },
+  {
+   "id": 574,
+   "name": "PACHARAUTA"
+  },
+  {
+   "id": 365,
+   "name": "PADAM POKHARI"
+  },
+  {
+   "id": 271,
+   "name": "PADAMPUR CHITWAN"
+  },
+  {
+   "id": 84,
+   "name": "PAHALBANPUR"
+  },
+  {
+   "id": 382,
+   "name": "PAKADI"
+  },
+  {
+   "id": 400,
+   "name": "PAKHRIBAS DHANKUTA"
+  },
+  {
+   "id": 54,
+   "name": "PALUNGTAR"
+  },
+  {
+   "id": 462,
+   "name": "PAME"
+  },
+  {
+   "id": 86,
+   "name": "PANAUTI"
+  },
+  {
+   "id": 219,
+   "name": "PANCHKHAL KAVRE"
+  },
+  {
+   "id": 492,
+   "name": "PANMARA"
+  },
+  {
+   "id": 453,
+   "name": "PARABARI JHAPA"
+  },
+  {
+   "id": 88,
+   "name": "PARASI"
+  },
+  {
+   "id": 187,
+   "name": "PARSA CHITWAN"
+  },
+  {
+   "id": 575,
+   "name": "PARWANIPUR"
+  },
+  {
+   "id": 256,
+   "name": "PASHUPATINAGAR"
+  },
+  {
+   "id": 322,
+   "name": "PATAN BAITADI"
+  },
+  {
+   "id": 139,
+   "name": "PATHARI"
+  },
+  {
+   "id": 89,
+   "name": "PATHLAIYA"
+  },
+  {
+   "id": 576,
+   "name": "PATICHAUR"
+  },
+  {
+   "id": 390,
+   "name": "PATO"
+  },
+  {
+   "id": 577,
+   "name": "PHALEBAS"
+  },
+  {
+   "id": 578,
+   "name": "PHALEBISAUNE"
+  },
+  {
+   "id": 258,
+   "name": "PHARSATIKAR"
+  },
+  {
+   "id": 177,
+   "name": "PHATTEPUR SAPTARI"
+  },
+  {
+   "id": 502,
+   "name": "PHEDIKHOLA"
+  },
+  {
+   "id": 579,
+   "name": "PHETA BAZAR"
+  },
+  {
+   "id": 87,
+   "name": "PHIDIM"
+  },
+  {
+   "id": 266,
+   "name": "PHULBARI KAILALI"
+  },
+  {
+   "id": 417,
+   "name": "PILUWA"
+  },
+  {
+   "id": 434,
+   "name": "PIPRAHAWA"
+  },
+  {
+   "id": 90,
+   "name": "POKHARA"
+  },
+  {
+   "id": 248,
+   "name": "POKHARIYA"
+  },
+  {
+   "id": 403,
+   "name": "PRAKASHPUR SUNSARI"
+  },
+  {
+   "id": 580,
+   "name": "PRASAUNI"
+  },
+  {
+   "id": 581,
+   "name": "PUMDI POKHARA"
+  },
+  {
+   "id": 220,
+   "name": "PUNARBAS KANCHANPUR"
+  },
+  {
+   "id": 485,
+   "name": "PURANCHAUR"
+  },
+  {
+   "id": 411,
+   "name": "PURANO SUKRABARE"
+  },
+  {
+   "id": 346,
+   "name": "PUTALI CHOWK SARLAHI"
+  },
+  {
+   "id": 91,
+   "name": "PYUTHAN"
+  },
+  {
+   "id": 287,
+   "name": "PYUTHAN KHALANGA"
+  },
+  {
+   "id": 480,
+   "name": "RAINAS"
+  },
+  {
+   "id": 268,
+   "name": "RAJAHAR NAWALPARASI"
+  },
+  {
+   "id": 92,
+   "name": "RAJAPUR"
+  },
+  {
+   "id": 350,
+   "name": "RAJARANI DHANKUTA"
+  },
+  {
+   "id": 93,
+   "name": "RAJBIRAJ"
+  },
+  {
+   "id": 356,
+   "name": "RAJDEVI RAUTAHAT"
+  },
+  {
+   "id": 158,
+   "name": "RAJGADH JHAPA"
+  },
+  {
+   "id": 351,
+   "name": "RAMAILO MORANG"
+  },
+  {
+   "id": 484,
+   "name": "RAMECHHAP BAZAR"
+  },
+  {
+   "id": 339,
+   "name": "RAMGOPALPUR"
+  },
+  {
+   "id": 121,
+   "name": "RAMPUR PALPA"
+  },
+  {
+   "id": 286,
+   "name": "RAMPUR UDAYAPUR"
+  },
+  {
+   "id": 583,
+   "name": "RAMTAR"
+  },
+  {
+   "id": 582,
+   "name": "RANGAICHA"
+  },
+  {
+   "id": 94,
+   "name": "RANGELI"
+  },
+  {
+   "id": 302,
+   "name": "RANKE"
+  },
+  {
+   "id": 278,
+   "name": "RETURN HEAD OFFICE"
+  },
+  {
+   "id": 109,
+   "name": "RETURN HEAD OFFICE OLD"
+  },
+  {
+   "id": 241,
+   "name": "RIDI"
+  },
+  {
+   "id": 349,
+   "name": "RUDRAPUR HARAIYA RUPANDEHI"
+  },
+  {
+   "id": 95,
+   "name": "RUKUM CHAURJAHARI"
+  },
+  {
+   "id": 235,
+   "name": "RUKUMKOT"
+  },
+  {
+   "id": 391,
+   "name": "RUPANI"
+  },
+  {
+   "id": 394,
+   "name": "RUPNAGAR"
+  },
+  {
+   "id": 335,
+   "name": "SABAILA DHANUSHA"
+  },
+  {
+   "id": 420,
+   "name": "SAKHADA CHHINNAMASTA"
+  },
+  {
+   "id": 584,
+   "name": "SAKUWA MAHENDRANAGAR"
+  },
+  {
+   "id": 478,
+   "name": "SALJHANDI"
+  },
+  {
+   "id": 153,
+   "name": "SALLERI (SOLU)"
+  },
+  {
+   "id": 585,
+   "name": "SALLI BAZAR"
+  },
+  {
+   "id": 138,
+   "name": "SALYAN KHALANGA"
+  },
+  {
+   "id": 245,
+   "name": "SAMSHERGUNJ"
+  },
+  {
+   "id": 340,
+   "name": "SAMSI MAHOTTARI"
+  },
+  {
+   "id": 116,
+   "name": "SANDHIKHARKA"
+  },
+  {
+   "id": 168,
+   "name": "SANFEBAGAR ACHHAM"
+  },
+  {
+   "id": 431,
+   "name": "SANGRAMPUR"
+  },
+  {
+   "id": 171,
+   "name": "SANISCHARE JHAPA"
+  },
+  {
+   "id": 226,
+   "name": "SANKHU"
+  },
+  {
+   "id": 425,
+   "name": "SAPAHI"
+  },
+  {
+   "id": 525,
+   "name": "SARANGKOT"
+  },
+  {
+   "id": 586,
+   "name": "SARDI"
+  },
+  {
+   "id": 118,
+   "name": "SARLAHI BAZAR"
+  },
+  {
+   "id": 546,
+   "name": "SARUWATHA"
+  },
+  {
+   "id": 254,
+   "name": "SATTI BAZAR"
+  },
+  {
+   "id": 379,
+   "name": "SAURAHA CHITWAN"
+  },
+  {
+   "id": 455,
+   "name": "SCHOOL CHOWN JHAPA"
+  },
+  {
+   "id": 466,
+   "name": "SHAKTIKHOR CHITWAN"
+  },
+  {
+   "id": 587,
+   "name": "SHAMJHANA"
+  },
+  {
+   "id": 565,
+   "name": "SHANTINAGAR JHAPA"
+  },
+  {
+   "id": 311,
+   "name": "SHANTIPUR GULMI"
+  },
+  {
+   "id": 300,
+   "name": "SHARANMATI JHAPA"
+  },
+  {
+   "id": 299,
+   "name": "SHIVAGUNJ JHAPA"
+  },
+  {
+   "id": 483,
+   "name": "SHIVAPUR KAPILBASTU"
+  },
+  {
+   "id": 317,
+   "name": "SHREE ANTU"
+  },
+  {
+   "id": 288,
+   "name": "SHREENAGAR SALYAN"
+  },
+  {
+   "id": 242,
+   "name": "SIDHUWA DHANKUTA"
+  },
+  {
+   "id": 125,
+   "name": "SILGADHI"
+  },
+  {
+   "id": 96,
+   "name": "SIMARA"
+  },
+  {
+   "id": 231,
+   "name": "SIMIKOT HUMLA"
+  },
+  {
+   "id": 564,
+   "name": "SIMRANGADH"
+  },
+  {
+   "id": 97,
+   "name": "SINDHULI"
+  },
+  {
+   "id": 563,
+   "name": "SINGA TATOPANI"
+  },
+  {
+   "id": 530,
+   "name": "SINGATI"
+  },
+  {
+   "id": 207,
+   "name": "SIRAHA BAZAR"
+  },
+  {
+   "id": 472,
+   "name": "SISANIYA"
+  },
+  {
+   "id": 293,
+   "name": "SOMBARE MORANG"
+  },
+  {
+   "id": 533,
+   "name": "SONAMA"
+  },
+  {
+   "id": 327,
+   "name": "STORE"
+  },
+  {
+   "id": 562,
+   "name": "SUBARNA"
+  },
+  {
+   "id": 344,
+   "name": "SUKHIPUR SIRAHA"
+  },
+  {
+   "id": 98,
+   "name": "SUKKHAD"
+  },
+  {
+   "id": 145,
+   "name": "SULICHAUR"
+  },
+  {
+   "id": 75,
+   "name": "SUNDAR BAZAR"
+  },
+  {
+   "id": 239,
+   "name": "SUNDARIJAL"
+  },
+  {
+   "id": 561,
+   "name": "SUNJHODA"
+  },
+  {
+   "id": 99,
+   "name": "SUNWAL"
+  },
+  {
+   "id": 399,
+   "name": "SUNWARSHI MORANG"
+  },
+  {
+   "id": 100,
+   "name": "SURKHET"
+  },
+  {
+   "id": 101,
+   "name": "SURUNGA"
+  },
+  {
+   "id": 369,
+   "name": "SYANGJA BAYARGHARI"
+  },
+  {
+   "id": 367,
+   "name": "SYANGJA CHAPAKOT"
+  },
+  {
+   "id": 189,
+   "name": "SYANGJA GALYANG"
+  },
+  {
+   "id": 188,
+   "name": "SYANGJA PUTALIBAZAR"
+  },
+  {
+   "id": 102,
+   "name": "SYANGJA WALING"
+  },
+  {
+   "id": 459,
+   "name": "SYAULE BAZAR KAILALI"
+  },
+  {
+   "id": 128,
+   "name": "TAMGHAS"
+  },
+  {
+   "id": 191,
+   "name": "TAMNAGAR"
+  },
+  {
+   "id": 103,
+   "name": "TANDI"
+  },
+  {
+   "id": 450,
+   "name": "TANKI MORANG"
+  },
+  {
+   "id": 85,
+   "name": "TANSEN"
+  },
+  {
+   "id": 132,
+   "name": "TAPLEJUNG BAZAR"
+  },
+  {
+   "id": 451,
+   "name": "TARAHARA SUNSARI"
+  },
+  {
+   "id": 553,
+   "name": "TARAKHOLA BAGLUNG"
+  },
+  {
+   "id": 332,
+   "name": "TARATAL BARDIYA"
+  },
+  {
+   "id": 104,
+   "name": "TAULIHAWA"
+  },
+  {
+   "id": 556,
+   "name": "TEST BRANCH"
+  },
+  {
+   "id": 412,
+   "name": "THARMARE"
+  },
+  {
+   "id": 552,
+   "name": "THARPU TANAHUN"
+  },
+  {
+   "id": 383,
+   "name": "THUTIPIPAL"
+  },
+  {
+   "id": 551,
+   "name": "TIGER TOP HILL"
+  },
+  {
+   "id": 105,
+   "name": "TIKAPUR"
+  },
+  {
+   "id": 152,
+   "name": "TINGLA (SOLU)"
+  },
+  {
+   "id": 354,
+   "name": "TINKORIYA DHANUSHA"
+  },
+  {
+   "id": 421,
+   "name": "TOPA BAZAR"
+  },
+  {
+   "id": 155,
+   "name": "TRISHULI"
+  },
+  {
+   "id": 106,
+   "name": "TULSIPUR"
+  },
+  {
+   "id": 549,
+   "name": "TULSIYAHI"
+  },
+  {
+   "id": 259,
+   "name": "TUMLINGTAR"
+  },
+  {
+   "id": 210,
+   "name": "TUTESHWAR MAHOTTARI"
+  },
+  {
+   "id": 107,
+   "name": "URALABARI"
+  },
+  {
+   "id": 438,
+   "name": "WAMISTASKAR"
+  },
+  {
+   "id": 336,
+   "name": "YADUKUHA DHANUSHA"
+  }
+ ]
+}

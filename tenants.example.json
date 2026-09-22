@@ -1,0 +1,14 @@
+[
+  {
+    "name": "maharani-kalanki",
+    "apiKey": "<64-hex gbl-api key the dashboard sends for this store>",
+    "username": "<Gaau Besi portal login for this store>",
+    "password": "<its portal password>"
+  },
+  {
+    "name": "maharani-jadibuti",
+    "apiKey": "<a different 64-hex key>",
+    "username": "maharani_jadibuti",
+    "password": "<its portal password>"
+  }
+]
