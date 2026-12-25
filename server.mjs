@@ -145,7 +145,7 @@ function toHttp(e) {
 }
 
 // Only these keys are forwarded to createOrder; anything else in the body is ignored, not passed through.
-const ORDER_KEYS = ['destination', 'source', 'receiverName', 'receiverPhone', 'altPhone', 'address', 'cod', 'weight', 'deliveryCharge', 'reference', 'packageType', 'packageAccess', 'pickupType', 'remarks', 'instruction', 'dryRun'];
+const ORDER_KEYS = ['destination', 'source', 'receiverName', 'receiverPhone', 'altPhone', 'address', 'cod', 'weight', 'deliveryCharge', 'reference', 'packageType', 'packageAccess', 'pickupType', 'deliveryMode', 'remarks', 'instruction', 'dryRun'];
 const pickOrder = (b) => Object.fromEntries(ORDER_KEYS.filter((k) => b[k] !== undefined).map((k) => [k, b[k]]));
 
 async function route(req, res, url) {

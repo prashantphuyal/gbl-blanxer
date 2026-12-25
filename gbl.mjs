@@ -563,7 +563,10 @@ export class GBL {
       reference_id: String(o.reference ?? ''),
       pickup_point: String(o.pickupPoint ?? ''),
       pickup_type: o.pickupType ?? 'Pickup',
-      package_type: String(o.packageType ?? ''),
+      // Required since the portal's late-Nov 2026 form redesign: B2C (business to customer) or B2B (branch to branch).
+      delivery_mode: o.deliveryMode ?? 'B2C',
+      // Also required since that redesign; an empty value makes the portal reject the whole order.
+      package_type: String(o.packageType ?? '').trim() || 'General',
       remarks: String(o.remarks ?? ''),
     };
 
@@ -584,7 +587,7 @@ export class GBL {
     // The portal drops reference_id on create, so set it through the description ajax instead (never fatal).
     let reference = '', referenceError = null;
     if (o.reference !== undefined && String(o.reference).trim() !== '') {
-      try { reference = (await this.setReference(orderId, { reference: String(o.reference).trim(), description: form.package_type || undefined, instruction: o.instruction })).reference; }
+      try { reference = (await this.setReference(orderId, { reference: String(o.reference).trim(), description: String(o.packageType ?? '').trim() || undefined, instruction: o.instruction })).reference; }
       catch (e) { referenceError = e.message; }
     }
     return {
