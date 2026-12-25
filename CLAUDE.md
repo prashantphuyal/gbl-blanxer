@@ -26,7 +26,20 @@ Consumer: the Blanxer admin dashboard (`buggged/blanxer_admin`, `src/features/or
 - `tenantFor(req)` compares the presented key against every tenant in constant time and hands that tenant's `GBL` instance to the router. Each instance has its own session file (`.session.<username>.json`) and its own login mutex — sharing one file made accounts log each other out.
 - `GET /v1/me` returns `{tenant, portalUser, vendorId, pickupBranch}` — use it to prove which account a key is bound to before booking anything.
 - Live tenants: **Maharani Kalanki** (`maha_rani`, vendor 9116, from `.env`) and **Maharani Jadibuti** (`maharani_jadibuti`, vendor 9209, from `tenants.json`). Both pick up from HEAD OFFICE (branch 55). Blanxer store ids and matching keys live in the dashboard's `shared/constants/gbl.ts`.
+- **Dipsha Cosmetics** (`dipsha_cosmeticss`, vendor 9739) is the third live tenant, on the new portal (`"portal": "seller"`), added 2026-12-25.
 - **Adding a store:** generate a key (`node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`), append to `tenants.json` on the server, `pm2 restart gbl-api`, verify with `/v1/me`, then add `{storeId: key}` to the dashboard map.
+
+## The new portal, seller.gaaubesi.com (2026-12-25)
+
+- Gaau Besi is moving vendors one account at a time. A moved account's old login answers "Your account has been moved to the new portal". Switch its tenant with `"portal": "seller"` in `tenants.json` and restart. `gbl-seller.mjs` (`GblSeller`) has the same methods as `GBL`, so the routes don't change.
+- It is a JSON API at `https://delivery.gaaubesi.com/api/v3/vendor/` with a 5-minute bearer token (`token/`, `token/refresh/`). Tokens stay in memory.
+- `vendor_reference_id` is kept on create, so no second call. The list search ignores it, so `searchByReference` reads the list and matches. It can't be changed later.
+- The account's home branch can be missing from the branch list (303 BHAKTAPUR LOKANTHALI). The portal's form sends it anyway; the order was accepted and its source was later changed to HEAD OFFICE.
+- `pickup_point` is what the portal's form preselects (`HeadOffice`). A tenant's `"pickupPoint"` overrides it; the names are at `pickup_points/`.
+- **Exchange is refused** (501, `canExchange: false`) until the portal's answer is seen on a Delivered order: it creates two real parcels.
+- Vendors cannot cancel an order on either portal.
+- Errors carry their own status and are never 502: Cloudflare swaps the body of a 502 for its own page, so callers never saw the reason.
+- `node --test` runs the client against a fake portal, no network.
 
 ## Portal findings (why the code looks the way it does)
 

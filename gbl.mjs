@@ -261,7 +261,7 @@ export class GBL {
     });
     // Django: success = 302 away from /login; failure = 200 re-rendering the form (or 302 back to /login)
     if (this.isLoginRedirect(r) || r.status === 200) {
-      const hint = (r.text.match(/(invalid|incorrect|wrong|error)[^<]{0,120}/i) || [])[0];
+      const hint = (r.text.match(/(your account (?:has been moved|is under)|invalid|incorrect|wrong|error)[^<]{0,120}/i) || [])[0];
       throw new Error(`Login failed${hint ? ': ' + hint.trim() : ' (check GBL_USERNAME / GBL_PASSWORD)'}`);
     }
     if (!this.cookies.has('sessionid') && ![...this.cookies.keys()].some((k) => /sess/i.test(k))) {

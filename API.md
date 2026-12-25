@@ -306,3 +306,11 @@ const { data: created } = await gbl('/v1/orders', { method: 'POST', body: JSON.s
 const { data: order } = await gbl(`/v1/orders/${created.orderId}`);
 // order.status, order.history
 ```
+
+## Stores on the new portal (seller.gaaubesi.com)
+
+A tenant with `"portal": "seller"` uses the same routes and shapes, with these differences:
+
+- `POST /v1/orders/:id/exchange`, `PATCH /v1/orders/:id/reference` and `GET /v1/orders/export` answer `501 NOT_SUPPORTED`; `canExchange` is always `false`.
+- Failures: `422 PORTAL_REFUSED` (the portal rejected the order or comment, with its reason), `424 PORTAL_LOGIN_FAILED`, `424 PORTAL_ERROR` (no usable answer; after a booking, check the portal before trying again).
+- `labelUrl` opens the order on the new portal, where Print is a button.

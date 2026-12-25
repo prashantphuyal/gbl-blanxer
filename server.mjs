@@ -36,6 +36,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GBL, STATUSES, FINAL_STATUSES, COMMENT_TYPES } from './gbl.mjs';
+import { GblSeller } from './gbl-seller.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 4110);
@@ -78,7 +79,10 @@ function loadTenantConfigs() {
 function makeTenant(cfg) {
   // Each account caches its own portal session; sharing one file would make the accounts log each other out.
   const safe = String(cfg.username).replace(/[^A-Za-z0-9_.-]/g, '_');
-  const gbl = new GBL({ username: cfg.username, password: cfg.password, verbose: VERBOSE, sessionFile: path.join(HERE, `.session.${safe}.json`) });
+  // "portal": "seller" = an account Gaau Besi has moved to seller.gaaubesi.com; anything else is the old portal.
+  const gbl = cfg.portal === 'seller'
+    ? new GblSeller({ username: cfg.username, password: cfg.password, verbose: VERBOSE, pickupPoint: cfg.pickupPoint })
+    : new GBL({ username: cfg.username, password: cfg.password, verbose: VERBOSE, sessionFile: path.join(HERE, `.session.${safe}.json`) });
   // One login at a time per account: concurrent requests that all find the session expired must not each POST /login.
   const origLogin = gbl.login.bind(gbl);
   let loginInFlight = null;
@@ -135,6 +139,7 @@ const send = (res, status, payload) => { res.writeHead(status, { 'content-type':
 // Map the portal's failure modes onto HTTP codes callers can act on.
 function toHttp(e) {
   if (e instanceof HttpError) return e;
+  if (e.http) return new HttpError(e.http, e.code || 'PORTAL_ERROR', e.message); // gbl-seller.mjs says what it means
   const m = String(e.message || e);
   if (/Login failed|GBL_USERNAME/.test(m)) return new HttpError(502, 'PORTAL_LOGIN_FAILED', m);
   if (/Missing required field|should be a 10-digit|No .* branch|ambiguous|Unknown status|Dates must|Expected an order number|cod should be|Comment text|Comment type should/.test(m)) return new HttpError(400, 'BAD_REQUEST', m);
