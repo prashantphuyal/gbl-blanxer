@@ -10,5 +10,12 @@
     "apiKey": "<a different 64-hex key>",
     "username": "maharani_jadibuti",
     "password": "<its portal password>"
+  },
+  {
+    "name": "dipsha-cosmetics",
+    "apiKey": "<a different 64-hex key>",
+    "username": "<login for seller.gaaubesi.com>",
+    "password": "<its portal password>",
+    "portal": "seller"
   }
 ]
